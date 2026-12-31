@@ -92,7 +92,7 @@ The next checks are a live Cursor import, worker handoffs in desktop sessions an
 
 ## Project and attribution
 
-[Nozzlemore](https://github.com/Nozzlemore) maintains Coding Workflow. Nozzlemore plans to connect the project with the Ajiwalab GitHub organization. That affiliation is still in preparation.
+[AjiwaLab](https://github.com/AjiwaLab) maintains Coding Workflow.
 
 Noz adapts role definitions and workflows from Zoo Code, which grew out of Roo Code. See the [source notes](ATTRIBUTION.md) and [Apache License 2.0](LICENSE).
 

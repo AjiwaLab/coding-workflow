@@ -8,10 +8,10 @@ The repository is named `coding-workflow`. The plugin keeps its original name, `
 
 Use the plugin ZIP for local plugin imports. Extract it into a folder you can keep. Some marketplace managers read this folder again during updates. Keep hidden directories when you copy it. The folder you select must contain `plugin.json`, `skills/`, `shared/` and `templates/`.
 
-For the installer, development or evaluation, use the full source ZIP or clone the public repository. The commands below assume that Nozzlemore has published the repository under this name. If you use a fork, substitute its URL.
+For the installer, development or evaluation, use the full source ZIP or clone the public repository. If you use a fork, substitute its URL.
 
 ```sh
-git clone https://github.com/Nozzlemore/coding-workflow.git
+git clone https://github.com/AjiwaLab/coding-workflow.git
 cd coding-workflow
 ```
 
@@ -22,7 +22,7 @@ Review the source before trusting a plugin. The GitHub commands require a publis
 In a local Claude Code session, add the marketplace and install the plugin.
 
 ```text
-/plugin marketplace add Nozzlemore/coding-workflow
+/plugin marketplace add AjiwaLab/coding-workflow
 /plugin install noz-coding-agentic@noz
 ```
 
@@ -41,7 +41,7 @@ Open a new session. Look for `/noz-coding-agentic:noz-ask`. A project installati
 Use a CLI version that lists `plugin` in its help.
 
 ```sh
-codex plugin marketplace add Nozzlemore/coding-workflow
+codex plugin marketplace add AjiwaLab/coding-workflow
 codex plugin add noz-coding-agentic@noz
 ```
 
@@ -59,7 +59,7 @@ Reopen Codex with the same profile. Check Plugins and search for `noz-ask` in th
 To install from GitHub, run the following command.
 
 ```sh
-agy plugin install https://github.com/Nozzlemore/coding-workflow
+agy plugin install https://github.com/AjiwaLab/coding-workflow
 ```
 
 For a local package, validate the extracted plugin ZIP and install that folder.
