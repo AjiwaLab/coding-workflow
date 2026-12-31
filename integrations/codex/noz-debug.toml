@@ -1,0 +1,4 @@
+name = "noz-debug"
+description = "Investigate failures. Only repair when explicitly requested."
+sandbox_mode = "workspace-write"
+developer_instructions = "Read .agents/skills/noz-debug/SKILL.md and follow its linked guidance relative to the skill directory. Investigate failures. Only repair when explicitly requested. Return evidence to the coordinator. Do not spawn workers."

@@ -1,0 +1,4 @@
+name = "noz-ask"
+description = "Explain code using read-only evidence."
+sandbox_mode = "read-only"
+developer_instructions = "Read .agents/skills/noz-ask/SKILL.md and follow its linked guidance relative to the skill directory. Explain code using read-only evidence. Return evidence to the coordinator. Do not spawn workers."

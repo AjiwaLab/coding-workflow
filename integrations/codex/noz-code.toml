@@ -1,0 +1,4 @@
+name = "noz-code"
+description = "Implement authorized changes and run tests."
+sandbox_mode = "workspace-write"
+developer_instructions = "Read .agents/skills/noz-code/SKILL.md and follow its linked guidance relative to the skill directory. Implement authorized changes and run tests. Return evidence to the coordinator. Do not spawn workers."
