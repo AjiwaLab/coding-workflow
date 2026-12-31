@@ -1,11 +1,11 @@
-<img src="assets/logo.svg" alt="Noz" width="76">
+![Ajiwalab. Agent Coding Workflow. Plan, code, and debug with AI.](assets/banner.png)
 
-# Noz Coding Agentic
+# Coding Workflow
 
 [![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-545bcf)](CHANGELOG.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-22688a)](LICENSE)
 
-Noz gives your coding assistant five ways to work on a repository. Ask it to explain a code path, plan a change, investigate a failure, implement a patch, or coordinate a larger task. Each skill tells the assistant what evidence to collect and when to stop.
+Noz Coding Agentic, the plugin in this repository, gives your coding assistant five ways to work on a repository. Ask it to explain a code path, plan a change, investigate a failure, implement a patch, or coordinate a larger task. Each skill tells the assistant what evidence to collect and when to stop.
 
 **Claude Code · Codex · Antigravity · Cursor**
 
@@ -92,9 +92,7 @@ The next checks are a live Cursor import, worker handoffs in desktop sessions an
 
 ## Project and attribution
 
-[Nozzlemore](https://github.com/Nozzlemore) maintains Noz Coding Agentic. Nozzlemore plans to connect the project with the Ajiwalab GitHub organization. That affiliation is still in preparation.
-
-![Ajiwalab. Where ideas get tested. An AI lab studio. Experiments that ship.](assets/banner.png)
+[Nozzlemore](https://github.com/Nozzlemore) maintains Coding Workflow. Nozzlemore plans to connect the project with the Ajiwalab GitHub organization. That affiliation is still in preparation.
 
 Noz adapts role definitions and workflows from Zoo Code, which grew out of Roo Code. See the [source notes](ATTRIBUTION.md) and [Apache License 2.0](LICENSE).
 
