@@ -36,6 +36,11 @@ function include(source, destination) {
     const from = join(source, entry.name)
     const to = join(destination, entry.name)
     if (entry.isDirectory()) include(from, to)
+    else if (entry.isFile() && entry.name === 'SKILL.md') {
+      // Standalone installs keep shared files inside each skill for compatibility with 0.2.0.
+      const text = readFileSync(from, 'utf8').replaceAll('](../../shared/', '](shared/').replaceAll('](../../templates/', '](templates/')
+      add(to, Buffer.from(text))
+    }
     else if (entry.isFile() && entry.name.endsWith('.md')) add(to, readFileSync(from))
     else throw Error('Unexpected source: ' + from)
   }

@@ -5,7 +5,7 @@ description: Explain code, trace a data flow or review a design without making c
 
 # Noz Coding Agentic / ask
 
-Read [engineering principles](shared/engineering-principles.md) and [security](shared/security.md) before acting. Follow the project's instructions and the user's scope.
+Read [engineering principles](../../shared/engineering-principles.md) and [security](../../shared/security.md) before acting. Follow the project's instructions and the user's scope.
 
 1. Read [codebase analysis](references/codebase-analysis.md). Trace the question from caller to implementation and observable result.
 
@@ -13,4 +13,4 @@ Read [engineering principles](shared/engineering-principles.md) and [security](s
 
 3. Lead with the answer. Cite file and symbol or line for each key claim. Separate observations, inferences and unknowns. Name the smallest check that would resolve each material unknown.
 
-For edits, apply [coding standards](shared/coding-standards.md), [tests](shared/testing.md) and [Git workflow](shared/git-workflow.md). Follow [verification](shared/verification.md) and [reporting](shared/reporting.md) before returning.
+For edits, apply [coding standards](../../shared/coding-standards.md), [tests](../../shared/testing.md) and [Git workflow](../../shared/git-workflow.md). Follow [verification](../../shared/verification.md) and [reporting](../../shared/reporting.md) before returning.

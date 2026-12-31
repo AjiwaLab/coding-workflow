@@ -1,0 +1,17 @@
+{
+  "name": "noz",
+  "plugins": [
+    {
+      "name": "noz-coding-agentic",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

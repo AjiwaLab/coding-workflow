@@ -1,0 +1,21 @@
+{
+  "name": "noz",
+  "metadata": {
+    "description": "Five Noz coding skills for planning, diagnosis, development and coordination."
+  },
+  "owner": {
+    "name": "Noz Coding Agentic contributors"
+  },
+  "plugins": [
+    {
+      "name": "noz-coding-agentic",
+      "version": "0.3.0",
+      "description": "Plan changes, trace code, investigate bugs, implement fixes and coordinate verified work.",
+      "author": {
+        "name": "Noz Coding Agentic contributors"
+      },
+      "license": "Apache-2.0",
+      "source": "./"
+    }
+  ]
+}

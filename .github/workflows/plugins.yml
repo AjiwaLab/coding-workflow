@@ -1,0 +1,31 @@
+name: Validate Noz plugins
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check plugin and project installer
+        run: |
+          node scripts/check-plugin.mjs
+          node scripts/validate.mjs
+      - name: Build and inspect plugin ZIP
+        run: |
+          git archive --format=zip --output=noz-plugin.zip HEAD plugin.json .claude-plugin .codex-plugin .cursor-plugin .agents/plugins skills shared templates LICENSE ATTRIBUTION.md README.md integrations evals
+          unzip -q noz-plugin.zip -d "$RUNNER_TEMP/noz"
+          node scripts/check-plugin.mjs "$RUNNER_TEMP/noz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noz-plugin
+          path: noz-plugin.zip
+          if-no-files-found: error

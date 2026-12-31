@@ -1,8 +1,14 @@
-# Noz Coding Agentic
+# Noz Coding Agentic v0.3.0
 
 Noz Coding Agentic menyediakan lima skill untuk Claude Code, Codex, Antigravity, dan Cursor. Kamu bisa menelusuri kode, merancang perubahan, menyelidiki bug, menerapkan perbaikan, atau membagi pekerjaan antaragen.
 
 Semua skill berjalan di aplikasi yang kamu gunakan. Kamu tidak perlu memasang ekstensi Zoo Code, menjalankan server tambahan, atau mengunduh dependensi npm.
+
+## Plugin atau installer proyek?
+
+**[Pasang plugin dari GitHub atau ZIP](integrations/PLUGINS.md)** untuk menggunakan lima skill melalui pengelola plugin aplikasi. Ekstrak ZIP sebelum memasang. Pilih folder yang langsung berisi `plugin.json`.
+
+**Installer proyek** cocok jika kamu perlu profil pekerja Codex dan Claude Code atau aplikasi belum mendukung plugin lokal. Gunakan repo lengkap untuk perintah Node.js di bawah. Jangan memasang kedua metode di proyek yang sama.
 
 [Instalasi](#pasang-di-satu-proyek) · [Contoh pemakaian](#pilih-peran) · [Delegasi](#delegasi) · [Pencopotan](#copot-atau-perbarui) · [Pemecahan masalah](#pemecahan-masalah)
 
@@ -112,11 +118,15 @@ Pencopotan memeriksa isi seluruh berkas terpasang terlebih dahulu. Jika ada peru
 
 ## Pengujian
 
-Pada versi 0.2.0, tes lokal pemasangan dan pencopotan lulus untuk empat target dan `all`. Codex CLI 0.179.0 mendeteksi kelima skill pada uji versi 0.1.0. Pemanggilan skill dari aplikasi Claude Code, Cursor dan Antigravity serta delegasi antaragen belum diuji langsung.
+Pada versi 0.3.0, tes lokal pemasangan dan pencopotan lulus untuk empat target dan `all`. Codex CLI 0.179.0 mendeteksi kelima skill pada uji versi 0.1.0. Pemanggilan skill dari aplikasi Claude Code, Cursor dan Antigravity serta delegasi antaragen belum diuji langsung.
 
 Jalankan `node scripts/validate.mjs`. Tes memakai direktori sementara dalam repo. Tes memeriksa struktur paket, referensi lokal, pemasangan, penolakan konflik, perubahan lokal dan pencopotan. Lihat [10 kasus evaluasi](evals/README.md) untuk menilai mutu jawaban model secara terpisah.
 
-Folder skills berisi sumber peran. Installer menyertakan shared dan templates di setiap paket tujuan. Tautan relatif dalam SKILL.md berlaku setelah instalasi.
+Folder skills berisi sumber peran. Installer menyertakan shared dan templates di setiap paket tujuan. Installer menyesuaikan tautan agar setiap salinan tetap mandiri.
+
+Jalankan `node scripts/check-plugin.mjs` dari repo untuk memeriksa manifest, katalog dan tautan. Tambahkan path folder plugin hasil ekstraksi sebagai argumen untuk memeriksa paket terpisah.
+
+Pemasangan plugin lokal diuji dengan Codex, Claude Code dan Antigravity dalam konfigurasi sementara. Struktur paket Cursor diperiksa tanpa menjalankan aplikasinya. Pemasangan melalui GitHub memerlukan repo yang sudah dipublikasikan.
 
 ## Lisensi
 
