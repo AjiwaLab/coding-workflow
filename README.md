@@ -1,28 +1,37 @@
 # Noz Coding Agentic
 
-Noz Coding Agentic menyediakan lima skill untuk Codex, Claude Code, dan Antigravity. Kamu bisa menelusuri kode, merancang perubahan, menyelidiki bug, menerapkan perbaikan, atau membagi pekerjaan antaragen.
+Noz Coding Agentic menyediakan lima skill untuk Claude Code, Codex, Antigravity, dan Cursor. Kamu bisa menelusuri kode, merancang perubahan, menyelidiki bug, menerapkan perbaikan, atau membagi pekerjaan antaragen.
 
 Semua skill berjalan di aplikasi yang kamu gunakan. Kamu tidak perlu memasang ekstensi Zoo Code, menjalankan server tambahan, atau mengunduh dependensi npm.
 
 [Instalasi](#pasang-di-satu-proyek) · [Contoh pemakaian](#pilih-peran) · [Delegasi](#delegasi) · [Pencopotan](#copot-atau-perbarui) · [Pemecahan masalah](#pemecahan-masalah)
 
-## Mulai dengan Codex
+## Pasang untuk empat aplikasi sekaligus
 
 Ekstrak ZIP dan buka terminal di folder yang berisi `scripts/manage.mjs`. Siapkan Node.js 20 atau lebih baru. Ganti `C:\proyek\toko` dengan folder proyek yang ingin kamu kerjakan.
 
 ```powershell
 node --version
-node scripts/manage.mjs install codex "C:\proyek\toko" --workers
+node scripts/manage.mjs install all "C:\proyek\toko" --workers
 ```
 
-Buka sesi Codex baru di **proyek tujuan**. Ketik `$noz-ask` di chat, pilih skill yang muncul, lalu coba permintaan ini.
+Di macOS atau Linux, ganti path Windows dengan path proyek, misalnya `"$HOME/proyek/toko"`. Hapus `--workers` jika hanya perlu skill. Installer memeriksa konflik di semua target sebelum menulis berkas.
+
+| Aplikasi | Lokasi skill dalam proyek | Profil tambahan dengan `--workers` |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/` | 4 di `.claude/agents/` |
+| Codex | `.agents/skills/` | 4 di `.codex/agents/` |
+| Antigravity | `.agents/skills/` bersama Codex | Tidak ada |
+| [Cursor](integrations/cursor/README.md) | `.cursor/skills/` | Tidak ada |
+
+Buka sesi baru di **proyek tujuan**. Misalnya, di Codex coba permintaan ini.
 
 ```text
 $noz-ask Di mana aplikasi mulai berjalan? Tunjukkan file dan fungsi
 yang pertama kali dipanggil. Jangan ubah file.
 ```
 
-Jika kamu sudah mengikuti langkah ini, lewati instalasi Codex di bawah.
+Jika pemasangan `all` berhasil, langsung lanjut ke [contoh pemakaian](#pilih-peran). Jika sebagian target sudah terpasang, gunakan perintah terpisah untuk target yang belum ada.
 
 ## Pasang di satu proyek
 
@@ -32,6 +41,7 @@ Jalankan satu perintah sesuai aplikasi dari folder Noz Coding Agentic. Folder pr
 node scripts/manage.mjs install codex "C:\proyek\toko" --workers
 node scripts/manage.mjs install claude "C:\proyek\toko" --workers
 node scripts/manage.mjs install antigravity "C:\proyek\toko"
+node scripts/manage.mjs install cursor "C:\proyek\toko"
 ```
 
 Codex dan Antigravity berbagi `.agents/skills`. Jika memakai keduanya di satu proyek, cukup pasang target Codex sekali. Claude Code memakai `.claude/skills`. Buka ulang sesi dari proyek tujuan.
@@ -62,6 +72,8 @@ sh scripts/uninstall.sh claude /path/to/project --workers
 
 Di [Codex](integrations/codex/README.md) coba `$noz-ask Jelaskan alur login`. Di [Claude Code](integrations/claude/README.md) coba `/noz-ask Jelaskan alur login`. Di [Antigravity](integrations/antigravity/README.md) sebut nama skill dalam permintaan dan periksa apakah aplikasi memuatnya.
 
+Di Cursor, buka chat Agent dan cari `/noz-ask` di menu skill. Pilih jika tersedia, lalu minta penjelasan alur login.
+
 Untuk diagnosis, gunakan `noz-debug investigate`. Minta `noz-debug fix` untuk mengizinkan perbaikan. Profil debug memiliki akses tulis. Jika perlu melarang penulisan secara teknis, gunakan sandbox hanya-baca dan batasi alat eksternal.
 
 ## Delegasi
@@ -80,10 +92,10 @@ Skill tidak mengaktifkan hak akses baru. Profil pekerja membutuhkan dukungan apl
 
 ## Copot atau perbarui
 
-Gunakan versi repo dan opsi yang sama seperti saat memasang.
+Gunakan versi repo, target dan opsi yang sama seperti saat memasang. Untuk instalasi satu aplikasi, ganti `all` dengan nama target. Jika instalasi awal tanpa `--workers`, hapus opsi tersebut saat mencopot.
 
 ```powershell
-node scripts/manage.mjs uninstall codex "C:\proyek\toko" --workers
+node scripts/manage.mjs uninstall all "C:\proyek\toko" --workers
 ```
 
 Pencopotan memeriksa isi seluruh berkas terpasang terlebih dahulu. Jika ada perubahan atau berkas hilang, simpan salinan pekerjaanmu lalu bandingkan dengan versi asli. Berkas tambahan tetap ada. Untuk memperbarui, copot versi lama sebelum mengganti versi repo. Mencopot target Codex juga menghapus skill yang dipakai bersama Antigravity.
@@ -100,7 +112,7 @@ Pencopotan memeriksa isi seluruh berkas terpasang terlebih dahulu. Jika ada peru
 
 ## Pengujian
 
-Pada versi 0.1.0, tes lokal pemasangan dan pencopotan lulus untuk ketiga target. Codex CLI 0.179.0 mendeteksi kelima skill dalam proyek uji. Pemanggilan model di Claude Code dan Antigravity serta delegasi antaragen belum diuji langsung.
+Pada versi 0.2.0, tes lokal pemasangan dan pencopotan lulus untuk empat target dan `all`. Codex CLI 0.179.0 mendeteksi kelima skill pada uji versi 0.1.0. Pemanggilan skill dari aplikasi Claude Code, Cursor dan Antigravity serta delegasi antaragen belum diuji langsung.
 
 Jalankan `node scripts/validate.mjs`. Tes memakai direktori sementara dalam repo. Tes memeriksa struktur paket, referensi lokal, pemasangan, penolakan konflik, perubahan lokal dan pencopotan. Lihat [10 kasus evaluasi](evals/README.md) untuk menilai mutu jawaban model secara terpisah.
 

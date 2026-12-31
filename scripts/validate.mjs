@@ -23,13 +23,15 @@ try {
   }
   run(false, 'install', 'unknown', tmp)
   run(false, 'install', 'antigravity', tmp, '--workers')
-  for (const target of ['codex', 'claude', 'antigravity']) {
+  run(false, 'install', 'cursor', tmp, '--workers')
+  const paths = {codex: '.agents', claude: '.claude', antigravity: '.agents', cursor: '.cursor'}
+  for (const target of Object.keys(paths)) {
     const project = join(tmp, target)
     mkdirSync(project)
     const args = [target, project]
-    const skills = join(project, target === 'claude' ? '.claude' : '.agents', 'skills')
+    const skills = join(project, paths[target], 'skills')
     const workers = join(project, '.' + target, 'agents')
-    if (target !== 'antigravity') args.push('--workers')
+    if (['codex', 'claude'].includes(target)) args.push('--workers')
     run(true, 'install', ...args)
     assert.deepEqual(readdirSync(skills).sort(), names)
     for (const name of names) {
@@ -65,6 +67,28 @@ try {
     assert.equal(read(keep), 'keep')
     console.log('PASS', target)
   }
+  const args = ['all', tmp, '--workers']
+  run(true, 'install', ...args)
+  for (const folder of new Set(Object.values(paths))) {
+    assert.deepEqual(readdirSync(join(tmp, folder, 'skills')).sort(), names)
+  }
+  for (const folder of ['.codex', '.claude']) assert.equal(readdirSync(join(tmp, folder, 'agents')).length, 4)
+  assert.ok(!existsSync(join(tmp, '.cursor', 'agents')))
+  const cursor = join(tmp, '.cursor', 'skills', 'noz-code', 'SKILL.md')
+  const original = read(cursor)
+  writeFileSync(cursor, 'keep')
+  run(false, 'uninstall', ...args)
+  assert.equal(read(cursor), 'keep')
+  assert.ok(existsSync(join(tmp, '.agents', 'skills', 'noz-code', 'SKILL.md')))
+  writeFileSync(cursor, original)
+  run(true, 'uninstall', ...args)
+  run(true, 'install', 'cursor', tmp)
+  run(false, 'install', ...args)
+  assert.deepEqual(readdirSync(join(tmp, '.agents', 'skills')), [])
+  run(true, 'uninstall', 'cursor', tmp)
+  run(true, 'install', 'all', tmp)
+  for (const target of ['antigravity', 'claude', 'cursor']) run(true, 'uninstall', target, tmp)
+  console.log('PASS all')
 } finally {
   rmSync(tmp, {recursive: true, force: true})
 }

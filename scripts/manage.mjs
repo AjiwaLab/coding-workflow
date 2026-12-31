@@ -5,10 +5,11 @@ import { createHash } from 'node:crypto'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const [action, target, project, option, ...extra] = process.argv.slice(2)
-const platforms = new Map([['codex', '.agents'], ['claude', '.claude'], ['antigravity', '.agents']])
-if (!['install', 'uninstall'].includes(action) || !platforms.has(target) || !project ||
-    (option !== undefined && option !== '--workers') || extra.length || (option && target === 'antigravity')) {
-  throw Error('Usage: node scripts/manage.mjs install|uninstall codex|claude|antigravity PROJECT [--workers for codex or claude]')
+const platforms = new Map([['codex', '.agents'], ['claude', '.claude'], ['antigravity', '.agents'], ['cursor', '.cursor']])
+const targets = target === 'all' ? ['codex', 'claude', 'cursor'] : [target]
+if (!['install', 'uninstall'].includes(action) || !targets.every(t => platforms.has(t)) || !project ||
+    (option !== undefined && option !== '--workers') || extra.length || (option && !['codex', 'claude', 'all'].includes(target))) {
+  throw Error('Usage: node scripts/manage.mjs install|uninstall codex|claude|antigravity|cursor|all PROJECT [--workers for codex, claude or all]')
 }
 const base = realpathSync(resolve(project))
 const files = new Map()
@@ -40,27 +41,34 @@ function include(source, destination) {
   }
 }
 
-for (const role of roles) {
-  const name = 'noz-' + role
-  const dest = join(base, platforms.get(target), 'skills', name)
-  checkDir(dest)
-  if (action === 'install' && existsSync(dest)) throw Error('Already exists: ' + dest)
-  include(join(root, 'skills', name), dest)
-  for (const folder of ['shared', 'templates']) include(join(root, folder), join(dest, folder))
-  for (const doc of ['LICENSE', 'ATTRIBUTION.md']) add(join(dest, doc), readFileSync(join(root, doc)))
-  if (option && role !== 'orchestrator') {
-    const profile = name + (target === 'codex' ? '.toml' : '.md')
-    add(join(base, target === 'codex' ? '.codex' : '.claude', 'agents', profile),
-      readFileSync(join(root, 'integrations', target, profile)))
+function collect(platform) {
+  const start = files.size
+  const workers = Boolean(option) && ['codex', 'claude'].includes(platform)
+  const skills = join(base, platforms.get(platform), 'skills')
+  for (const role of roles) {
+    const name = 'noz-' + role
+    const dest = join(skills, name)
+    checkDir(dest)
+    if (action === 'install' && existsSync(dest)) throw Error('Already exists: ' + dest)
+    include(join(root, 'skills', name), dest)
+    for (const folder of ['shared', 'templates']) include(join(root, folder), join(dest, folder))
+    for (const doc of ['LICENSE', 'ATTRIBUTION.md']) add(join(dest, doc), readFileSync(join(root, doc)))
+    if (workers && role !== 'orchestrator') {
+      const profile = name + (platform === 'codex' ? '.toml' : '.md')
+      add(join(base, '.' + platform, 'agents', profile),
+        readFileSync(join(root, 'integrations', platform, profile)))
+    }
   }
+
+  const manifest = join(skills, 'noz-orchestrator', '.noz-install.json')
+  const digest = createHash('sha256')
+  for (const [path, data] of [...files].slice(start).sort(([a], [b]) => a.localeCompare(b))) {
+    digest.update(JSON.stringify([path.slice(base.length), data.length])).update(data)
+  }
+  add(manifest, Buffer.from(JSON.stringify({ workers, digest: digest.digest('hex') })))
 }
 
-const manifest = join(base, platforms.get(target), 'skills', 'noz-orchestrator', '.noz-install.json')
-const digest = createHash('sha256')
-for (const [path, data] of [...files].sort(([a], [b]) => a.localeCompare(b))) {
-  digest.update(JSON.stringify([path.slice(base.length), data.length])).update(data)
-}
-add(manifest, Buffer.from(JSON.stringify({ workers: Boolean(option), digest: digest.digest('hex') })))
+for (const platform of targets) collect(platform)
 
 for (const [path, data] of files) {
   const stat = lstatSync(path, { throwIfNoEntry: false })
@@ -78,4 +86,4 @@ if (action === 'install') {
     if (!readdirSync(dir).length) rmdirSync(dir)
   }
 }
-console.log(action, target, base, roles.length, 'skills', option ? 'and 4 worker profiles' : '')
+console.log(action, target, base, roles.length, 'skills', option ? 'and ' + (target === 'all' ? 8 : 4) + ' worker profiles' : '')
