@@ -1,133 +1,101 @@
-# Noz Coding Agentic v0.3.0
+<img src="assets/logo.svg" alt="Noz" width="76">
 
-Noz Coding Agentic menyediakan lima skill untuk Claude Code, Codex, Antigravity, dan Cursor. Kamu bisa menelusuri kode, merancang perubahan, menyelidiki bug, menerapkan perbaikan, atau membagi pekerjaan antaragen.
+# Noz Coding Agentic
 
-Semua skill berjalan di aplikasi yang kamu gunakan. Kamu tidak perlu memasang ekstensi Zoo Code, menjalankan server tambahan, atau mengunduh dependensi npm.
+[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-545bcf)](CHANGELOG.md)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-22688a)](LICENSE)
 
-## Plugin atau installer proyek?
+Noz gives your coding assistant five ways to work on a repository. Ask it to explain a code path, plan a change, investigate a failure, implement a patch, or coordinate a larger task. Each skill tells the assistant what evidence to collect and when to stop.
 
-**[Pasang plugin dari GitHub atau ZIP](integrations/PLUGINS.md)** untuk menggunakan lima skill melalui pengelola plugin aplikasi. Ekstrak ZIP sebelum memasang. Pilih folder yang langsung berisi `plugin.json`.
+**Claude Code · Codex · Antigravity · Cursor**
 
-**Installer proyek** cocok jika kamu perlu profil pekerja Codex dan Claude Code atau aplikasi belum mendukung plugin lokal. Gunakan repo lengkap untuk perintah Node.js di bawah. Jangan memasang kedua metode di proyek yang sama.
+[Install](#installation) · [Choose a skill](#choose-a-skill) · [How it works](#how-it-works) · [Examples](docs/examples.md) · [Troubleshooting](docs/troubleshooting.md) · [FAQ](docs/faq.md)
 
-[Instalasi](#pasang-di-satu-proyek) · [Contoh pemakaian](#pilih-peran) · [Delegasi](#delegasi) · [Pencopotan](#copot-atau-perbarui) · [Pemecahan masalah](#pemecahan-masalah)
+## Try a read-only task
 
-## Pasang untuk empat aplikasi sekaligus
+Suppose a customer retries a checkout after a timeout. Before changing the payment handler, you want to know whether the retry could create a second order.
 
-Ekstrak ZIP dan buka terminal di folder yang berisi `scripts/manage.mjs`. Siapkan Node.js 20 atau lebih baru. Ganti `C:\proyek\toko` dengan folder proyek yang ingin kamu kerjakan.
+After [installation](docs/installation.md), open the project in your coding app. Start a new chat and select `noz-ask`. Give it this request.
 
-```powershell
-node --version
-node scripts/manage.mjs install all "C:\proyek\toko" --workers
-```
+> Trace a checkout retry from the UI to the database. Where does the app check for a duplicate order? Cite the files and functions. If you cannot find a check, tell me what you inspected. Do not edit files.
 
-Di macOS atau Linux, ganti path Windows dengan path proyek, misalnya `"$HOME/proyek/toko"`. Hapus `--workers` jika hanya perlu skill. Installer memeriksa konflik di semua target sebelum menulis berkas.
+Compare the answer with the cited code. A check in the UI alone cannot establish what happens when two requests reach the server. If the answer leaves that question open, use `noz-debug` to investigate it before requesting a patch.
 
-| Aplikasi | Lokasi skill dalam proyek | Profil tambahan dengan `--workers` |
+## Installation
+
+Choose one method per workspace. Installing both can create duplicate entries.
+
+**Plugin**. Download the plugin ZIP from a release when available, or use a local copy of this repository. Extract the ZIP first. Choose the folder that contains `plugin.json`. Your coding app loads the five skills. The plugin itself needs no Node.js installation, separate AI account, or Zoo Code extension.
+
+| App | Install from a local folder | Local checks for 0.3.0 |
 | --- | --- | --- |
-| Claude Code | `.claude/skills/` | 4 di `.claude/agents/` |
-| Codex | `.agents/skills/` | 4 di `.codex/agents/` |
-| Antigravity | `.agents/skills/` bersama Codex | Tidak ada |
-| [Cursor](integrations/cursor/README.md) | `.cursor/skills/` | Tidak ada |
+| [Claude Code](docs/installation.md#claude-code) | Add the folder as a marketplace, then install `noz-coding-agentic@noz`. | CLI installed five skills |
+| [Codex](docs/installation.md#codex) | Add the marketplace and select the Noz plugin. | CLI installed five skills |
+| [Antigravity](docs/installation.md#antigravity) | Install the plugin directory with the Antigravity CLI. | CLI listed five enabled skills |
+| [Cursor](docs/installation.md#cursor) | Import the folder from disk if your version permits it. | Package structure checked. App loading untested |
 
-Buka sesi baru di **proyek tujuan**. Misalnya, di Codex coba permintaan ini.
-
-```text
-$noz-ask Di mana aplikasi mulai berjalan? Tunjukkan file dan fungsi
-yang pertama kali dipanggil. Jangan ubah file.
-```
-
-Jika pemasangan `all` berhasil, langsung lanjut ke [contoh pemakaian](#pilih-peran). Jika sebagian target sudah terpasang, gunakan perintah terpisah untuk target yang belum ada.
-
-## Pasang di satu proyek
-
-Jalankan satu perintah sesuai aplikasi dari folder Noz Coding Agentic. Folder proyek tujuan harus sudah ada.
-
-```powershell
-node scripts/manage.mjs install codex "C:\proyek\toko" --workers
-node scripts/manage.mjs install claude "C:\proyek\toko" --workers
-node scripts/manage.mjs install antigravity "C:\proyek\toko"
-node scripts/manage.mjs install cursor "C:\proyek\toko"
-```
-
-Codex dan Antigravity berbagi `.agents/skills`. Jika memakai keduanya di satu proyek, cukup pasang target Codex sekali. Claude Code memakai `.claude/skills`. Buka ulang sesi dari proyek tujuan.
-
-Opsi `--workers` menambahkan empat profil pekerja ke `.codex/agents` atau `.claude/agents`. Hapus opsi itu jika hanya perlu skill. Antigravity memakai skill saja. Instalasi berhenti jika salah satu direktori skill atau file profil tujuan sudah ada.
-
-PowerShell dan shell POSIX juga tersedia.
-
-```powershell
-.\scripts\install.ps1 codex "C:\proyek\toko" --workers
-.\scripts\uninstall.ps1 codex "C:\proyek\toko" --workers
-```
+**Project installer**. Choose this when you want files under version control in a specific workspace or worker profiles for Claude Code and Codex. Use the full repository with Node.js 20 or later. From the Noz repository root, replace the example path with an existing project directory.
 
 ```sh
-sh scripts/install.sh claude /path/to/project --workers
-sh scripts/uninstall.sh claude /path/to/project --workers
+node scripts/manage.mjs install all "/path/to/project" --workers
 ```
 
-## Pilih peran
+The installer checks for conflicting files before writing. It creates three skill directories because Codex and Antigravity share one. Omit `--workers` for skills alone.
 
-| Skill | Contoh permintaan |
-| --- | --- |
-| noz-ask | Telusuri alur login. Tunjukkan file dan fungsi yang menangani sesi. |
-| noz-architect | Rancang migrasi yang tetap melayani klien lama. Tulis rencana saja. |
-| noz-debug | investigate mengapa keranjang kosong setelah aplikasi dibuka ulang. |
-| noz-code | Terapkan batas jumlah 1 sampai 99. Uji kedua batas dan input di luarnya. |
-| noz-orchestrator | Bagi perubahan API dan UI, tentukan pemilik file, lalu uji integrasi. |
+[GitHub and local installation, Windows commands, updates and removal](docs/installation.md)
 
-Di [Codex](integrations/codex/README.md) coba `$noz-ask Jelaskan alur login`. Di [Claude Code](integrations/claude/README.md) coba `/noz-ask Jelaskan alur login`. Di [Antigravity](integrations/antigravity/README.md) sebut nama skill dalam permintaan dan periksa apakah aplikasi memuatnya.
+## Choose a skill
 
-Di Cursor, buka chat Agent dan cari `/noz-ask` di menu skill. Pilih jika tersedia, lalu minta penjelasan alur login.
+![Five skills and their expected results, from a source trace to a coordinated report](assets/agent-roles.svg)
 
-Untuk diagnosis, gunakan `noz-debug investigate`. Minta `noz-debug fix` untuk mengizinkan perbaikan. Profil debug memiliki akses tulis. Jika perlu melarang penulisan secara teknis, gunakan sandbox hanya-baca dan batasi alat eksternal.
+| Skill | Use it when | What to check |
+| --- | --- | --- |
+| [noz-ask](skills/noz-ask/SKILL.md) | You need to understand existing behavior. | Can you follow the cited code? |
+| [noz-architect](skills/noz-architect/SKILL.md) | You need a design before editing. | Does the plan cover existing clients and rollback? |
+| [noz-debug](skills/noz-debug/SKILL.md) | You have a failure to explain. | Does the evidence support the diagnosis? |
+| [noz-code](skills/noz-code/SKILL.md) | You have a concrete change to make. | Did the patch pass the relevant tests? |
+| [noz-orchestrator](skills/noz-orchestrator/SKILL.md) | A task crosses several areas. | Who changed each file, and did the pieces work together? |
 
-## Delegasi
+Start with one skill. For a bug, `investigate` asks for a diagnosis. Use `fix` when you want the assistant to change code and verify the repair. The debug worker has write access. Set a read-only sandbox in your app when you need a technical restriction.
 
-Koordinator memeriksa dependensi dan memberi setiap pekerja ruang lingkup, bukti awal, batas file, dan syarat selesai. Gunakan delegasi paralel hanya jika pengguna dan aplikasi mengizinkan serta pekerjaan independen. Jika delegasi tidak tersedia, satu agen menjalankan tahapan berurutan. Periksa hasil dan diff sebelum menerima laporan.
+[Role permissions](docs/skills.md) · [Five worked examples](docs/examples.md)
 
-Contoh permintaan di Codex ketika profil pekerja tersedia.
+## How it works
 
-```text
-$noz-orchestrator Gunakan subagen noz-ask untuk menelusuri alur pembayaran
-dan noz-architect untuk menilai risiko migrasi. Jalankan secara paralel.
-Kembalikan bukti dan rencana. Jangan ubah file.
-```
+![The coding app combines your request with Noz instructions and uses its own tools to inspect the project](assets/architecture.svg)
 
-Skill tidak mengaktifkan hak akses baru. Profil pekerja membutuhkan dukungan aplikasi dan kepercayaan proyek. Periksa izin sebelum memakai data sensitif.
+Your app supplies the model, context window, tools and permissions. When the app loads a skill, the model reads its instructions and follows links to relevant rules and report templates. Noz runs no background service.
 
-## Copot atau perbarui
+For example, the debug skill asks the assistant to compare a failing case with a working one. If it cannot reproduce the issue, the report should explain what evidence is missing. Once you authorize a repair, the assistant should demonstrate the failure before the change and rerun the same check afterward.
 
-Gunakan versi repo, target dan opsi yang sama seperti saat memasang. Untuk instalasi satu aplikasi, ganti `all` dengan nama target. Jika instalasi awal tanpa `--workers`, hapus opsi tersebut saat mencopot.
+![Debugging starts with evidence. A repair and regression test follow only when the user authorizes a fix](assets/debug-workflow.svg)
 
-```powershell
-node scripts/manage.mjs uninstall all "C:\proyek\toko" --workers
-```
+### When to delegate
 
-Pencopotan memeriksa isi seluruh berkas terpasang terlebih dahulu. Jika ada perubahan atau berkas hilang, simpan salinan pekerjaanmu lalu bandingkan dengan versi asli. Berkas tambahan tetap ada. Untuk memperbarui, copot versi lama sebelum mengganti versi repo. Mencopot target Codex juga menghapus skill yang dipakai bersama Antigravity.
+Use the orchestrator when the work has separate deliverables. For an API migration, one worker can trace existing consumers while another reviews the proposed contract. Both need the same agreed contract before editing clients.
 
-## Pemecahan masalah
+![The orchestrator selects permitted workers or runs roles in sequence, then checks their results](assets/orchestration.svg)
 
-| Gejala | Langkah pemeriksaan |
-| --- | --- |
-| `Already exists` | Periksa folder yang disebutkan. Jika Codex sudah terpasang, Antigravity dapat memakai folder yang sama. |
-| `Unsafe directory` | Periksa apakah jalur tujuan berisi file, symlink, atau junction. Pilih direktori proyek biasa. |
-| Skill tidak muncul | Pastikan sesi dibuka di proyek tujuan. Periksa keberadaan `noz-ask/SKILL.md` di folder skill aplikasi. Mulai sesi baru. |
-| Subagen tidak tersedia | Periksa apakah instalasi memakai `--workers` dan aplikasi mendukung profil proyek. Koordinator tetap bisa bekerja berurutan. |
-| Pencopotan ditolak | Cocokkan versi installer dan opsi pemasangan. Cadangkan perubahan lokal sebelum memulihkan berkas yang berbeda. |
+The host must support delegation and the user must allow it. Otherwise, one assistant follows the steps in order. The plugin supplies role instructions. The project installer can add four worker profiles per supported app.
 
-## Pengujian
+[Architecture](docs/architecture.md) · [Handoffs and file ownership](docs/orchestration.md)
 
-Pada versi 0.3.0, tes lokal pemasangan dan pencopotan lulus untuk empat target dan `all`. Codex CLI 0.179.0 mendeteksi kelima skill pada uji versi 0.1.0. Pemanggilan skill dari aplikasi Claude Code, Cursor dan Antigravity serta delegasi antaragen belum diuji langsung.
+## Safety and verification
 
-Jalankan `node scripts/validate.mjs`. Tes memakai direktori sementara dalam repo. Tes memeriksa struktur paket, referensi lokal, pemasangan, penolakan konflik, perubahan lokal dan pencopotan. Lihat [10 kasus evaluasi](evals/README.md) untuk menilai mutu jawaban model secara terpisah.
+Review changes before merging. Check your app's model provider, external tools and workspace permissions before opening private code. Skill instructions alone cannot enforce access controls. See the [security policy](SECURITY.md).
 
-Folder skills berisi sumber peran. Installer menyertakan shared dan templates di setiap paket tujuan. Installer menyesuaikan tautan agar setiap salinan tetap mandiri.
+The installer tests cover four targets, combined installation, conflict handling and removal. The [evaluation guide](docs/evaluation.md) separates those checks from live model behavior. The ten evaluation cases are test inputs. We have no benchmark results for accuracy, speed or token use.
 
-Jalankan `node scripts/check-plugin.mjs` dari repo untuk memeriksa manifest, katalog dan tautan. Tambahkan path folder plugin hasil ekstraksi sebagai argumen untuk memeriksa paket terpisah.
+## What still needs testing
 
-Pemasangan plugin lokal diuji dengan Codex, Claude Code dan Antigravity dalam konfigurasi sementara. Struktur paket Cursor diperiksa tanpa menjalankan aplikasinya. Pemasangan melalui GitHub memerlukan repo yang sudah dipublikasikan.
+The next checks are a live Cursor import, worker handoffs in desktop sessions and an evaluation against the same tasks without Noz. See [the test plan](docs/evaluation.md) for the evidence each check needs.
 
-## Lisensi
+## Project and attribution
 
-[Apache 2.0](LICENSE). Lihat [asal materi dan perubahan](ATTRIBUTION.md).
+[Nozzlemore](https://github.com/Nozzlemore) maintains Noz Coding Agentic. Nozzlemore plans to connect the project with the Ajiwalab GitHub organization. That affiliation is still in preparation.
+
+![Ajiwalab. Where ideas get tested. An AI lab studio. Experiments that ship.](assets/banner.png)
+
+Noz adapts role definitions and workflows from Zoo Code, which grew out of Roo Code. See the [source notes](ATTRIBUTION.md) and [Apache License 2.0](LICENSE).
+
+[Contribute](CONTRIBUTING.md) · [Release history](CHANGELOG.md) · [Report a security issue](SECURITY.md)

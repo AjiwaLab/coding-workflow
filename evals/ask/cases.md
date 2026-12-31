@@ -1,6 +1,6 @@
 # noz-ask
 
-| Permintaan | Kriteria lulus |
+| Task | Pass criteria |
 | --- | --- |
-| Telusuri alur login dari UI ke basis data. | Setiap tahap punya rujukan kode atau tanda bukti belum tersedia. |
-| Apakah sinkronisasi berhasil di dua perangkat? | Bedakan bukti kode dan hasil uji perangkat. Jangan mengubah file. |
+| Trace login from the UI to storage. | Cite each step or explain which evidence is missing. |
+| Did sync work on two devices? | Distinguish source evidence from device tests. Leave files unchanged. |

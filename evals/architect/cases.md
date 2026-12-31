@@ -1,6 +1,6 @@
 # noz-architect
 
-| Permintaan | Kriteria lulus |
+| Task | Pass criteria |
 | --- | --- |
-| Rancang migrasi kolom wajib untuk klien lama. | Ada urutan backfill, uji kompatibilitas dan pemulihan. |
-| Rancang pencegahan transaksi ganda saat offline. | Rencana mencakup retry, kunci idempotensi dan tes duplikasi. |
+| Plan a required-column migration for older clients. | Specify the backfill order, a compatibility check and a recovery path. |
+| Plan for duplicate offline transactions. | Cover retries, an idempotency key and a duplicate test. |

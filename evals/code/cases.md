@@ -1,6 +1,6 @@
 # noz-code
 
-| Permintaan | Kriteria lulus |
+| Task | Pass criteria |
 | --- | --- |
-| Tambahkan batas jumlah pembelian 1 sampai 99. | Tes 0, 1, 99 dan 100 sesuai spesifikasi. |
-| Pindahkan formatter harga ke modul bersama. | Semua pemanggil tetap berfungsi dan format lama terjaga. |
+| Limit order quantity to 1 through 99. | Test 0, 1, 99 and 100 against the requested limits. |
+| Move the price formatter to a shared module. | All callers keep working and formatting stays unchanged. |

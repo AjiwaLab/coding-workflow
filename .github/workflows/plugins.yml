@@ -21,7 +21,7 @@ jobs:
           node scripts/validate.mjs
       - name: Build and inspect plugin ZIP
         run: |
-          git archive --format=zip --output=noz-plugin.zip HEAD plugin.json .claude-plugin .codex-plugin .cursor-plugin .agents/plugins skills shared templates LICENSE ATTRIBUTION.md README.md integrations evals
+          git archive --format=zip --output=noz-plugin.zip HEAD plugin.json .claude-plugin .codex-plugin .cursor-plugin .agents/plugins skills shared templates LICENSE ATTRIBUTION.md README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md docs assets integrations evals
           unzip -q noz-plugin.zip -d "$RUNNER_TEMP/noz"
           node scripts/check-plugin.mjs "$RUNNER_TEMP/noz"
       - uses: actions/upload-artifact@v4

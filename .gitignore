@@ -1,0 +1,22 @@
+# Local credentials and machine settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+.claude/settings.local.json
+.codex/config.toml
+.vscode/
+.idea/
+
+# Installer tests and local build outputs
+/test project */
+node_modules/
+*.log
+*.zip
+.DS_Store
+Thumbs.db

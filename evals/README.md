@@ -1,5 +1,11 @@
-# Evaluasi
+# Manual evaluation cases
 
-Gunakan dua salinan bersih dari commit proyek yang sama. Jalankan setiap kasus sekali tanpa skill dan sekali dengan skill terkait. Samakan model, izin, masukan dan batas waktu. Siapkan data sintetis sesuai kasus. Jangan gunakan produksi.
+Each role has two tasks. Use synthetic data and a disposable project. Run the same task in a baseline session and a fresh session with the corresponding skill. Record the evidence before scoring.
 
-Beri satu poin per kasus jika semua kriteria terpenuhi. Catat hasil per platform. Bandingkan keberhasilan, regresi, keberhasilan percobaan pertama, token bila tersedia, durasi, perubahan di luar lingkup, ketepatan laporan tes dan diagnosis. Tandai data yang tidak tersedia. Validasi installer tidak mengukur mutu respons model.
+- [Planning](architect/cases.md)
+- [Code explanation](ask/cases.md)
+- [Implementation](code/cases.md)
+- [Debugging](debug/cases.md)
+- [Coordination](orchestrator/cases.md)
+
+See the [evaluation guide](../docs/evaluation.md) for controls, scoring and limitations.

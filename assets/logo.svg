@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-label="Noz Coding Agentic">
+<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#5b62d4"/><stop offset="1" stop-color="#2244c0"/></linearGradient></defs>
+<rect width="144" height="144" rx="34" fill="url(#ink)"/>
+<path d="M30 112V32h20l44 50V32h20v80H95L50 61v51Z" fill="#fff"/>
+<path d="M30 19h37l11 12H30Z" fill="#8fe3f5" transform="translate(0 -1)"/>
+<rect x="94" y="117" width="20" height="8" rx="3" fill="#8fe3f5"/>
+</svg>

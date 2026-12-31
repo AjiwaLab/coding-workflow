@@ -1,5 +1,7 @@
 # 0.3.0
 
+Add English installation, usage, security and contributor guides. Include the diagrams and their linked guides in the plugin package.
+
 Ship the five skills as a portable Agent Plugin. Add Claude Code and Codex marketplace catalogs, compatibility manifests, Cursor import instructions, plugin validation and a GitHub Actions package. Keep project installs independent of the plugin manager.
 
 # 0.2.0
