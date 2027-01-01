@@ -21,7 +21,7 @@ For a failed save, the debug instructions point to [investigation](../skills/noz
 | `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/` | Host manifests and the Claude marketplace catalog |
 | `.agents/plugins/` | Codex marketplace catalog |
 | `skills/` | Five role definitions and role-specific references |
-| `shared/` | Common rules for engineering, code, Git, security, testing, verification and reporting |
+| `shared/` | Common rules for engineering, code, Git, security, testing, [behavior checks](../shared/behavior-checks.md), verification and reporting |
 | `templates/` | Planning, investigation, handoff and completion forms |
 | `integrations/` | Host notes and optional worker profiles |
 | `scripts/` | Install, uninstall and package checks in the full source tree |

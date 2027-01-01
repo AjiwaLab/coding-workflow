@@ -37,6 +37,10 @@ try {
     for (const name of names) {
       const folder = join(skills, name)
       const skill = read(join(folder, 'SKILL.md')).replaceAll('\r', '')
+      if (name === 'noz-code' || name === 'noz-debug') {
+        assert.ok(skill.includes('](shared/behavior-checks.md)'), name)
+        assert.equal(read(join(folder, 'shared/behavior-checks.md')), read(join(root, 'shared/behavior-checks.md')))
+      }
       assert.ok(skill.startsWith('---\nname: ' + name + '\ndescription: '))
       assert.match(skill, /description: [^:\n]+\n---\n/)
       for (const [, path] of skill.matchAll(/\]\(([^)]+)\)/g)) {
