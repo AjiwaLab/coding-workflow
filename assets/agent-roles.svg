@@ -3,7 +3,7 @@
 <defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#83e5f9"/></marker></defs>
 <rect width="960" height="401" rx="20" fill="#080f20"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="32" y="47" font-size="27" fill="#f5f8ff" font-weight="600">Choose a skill by the result you need</text><text x="788" y="45" font-size="16" fill="#a3afff" font-weight="600">NOZ   /   0.3.0</text>
+<text x="32" y="47" font-size="27" fill="#f5f8ff" font-weight="600">Choose a skill by the result you need</text><text x="788" y="45" font-size="16" fill="#a3afff" font-weight="600">NOZ   /   0.3.1</text>
 <rect x="28" y="72" width="904" height="55" rx="14" fill="#152645"/><text x="48" y="107" font-size="20" fill="#83e5f9" font-weight="600">noz-ask</text><text x="270" y="107" font-size="20" fill="#f5f8ff" font-weight="600">Trace a code path</text><text x="570" y="107" font-size="19" fill="#d3dcf4" font-weight="400">Evidence with file locations</text>
 <rect x="28" y="134" width="904" height="55" rx="14" fill="#101d34"/><text x="48" y="169" font-size="20" fill="#83e5f9" font-weight="600">noz-architect</text><text x="270" y="169" font-size="20" fill="#f5f8ff" font-weight="600">Design a change</text><text x="570" y="169" font-size="19" fill="#d3dcf4" font-weight="400">Plan and acceptance checks</text>
 <rect x="28" y="196" width="904" height="55" rx="14" fill="#152645"/><text x="48" y="231" font-size="20" fill="#83e5f9" font-weight="600">noz-debug</text><text x="270" y="231" font-size="20" fill="#f5f8ff" font-weight="600">Isolate a failure</text><text x="570" y="231" font-size="19" fill="#d3dcf4" font-weight="400">Diagnosis or a verified fix</text>

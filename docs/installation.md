@@ -116,6 +116,26 @@ Codex and Antigravity share one directory. Choose Codex with workers if you want
 
 Open the destination project in a fresh session. Select the ask skill and request the entry point without edits. Check the loaded skill name, compare the answer with a source file and inspect the working tree. A successful file copy alone cannot prove that the model used the skill.
 
+## Upgrade from 0.3.0 to 0.3.1
+
+**Plugin users.** Refresh the marketplace and update Noz when 0.3.1 is available. For a local import, keep the old folder until you have the new package. Remove the old import through the plugin manager and import the extracted 0.3.1 folder. Restart the session and check the version and five skills. Skip the project commands below.
+
+**Project installer users.** Keep both source folders separate. The installer compares your installed files with the files in its own checkout. Version 0.3.1 adds a behavior guide, so it refuses to remove an older layout. Back up local edits first. Use the exact checkout you installed from, even if several copies report 0.3.0.
+
+From the original checkout, run the original command with uninstall. Keep the target, destination and worker option unchanged. Replace the example paths. This example assumes a combined install with workers.
+
+```sh
+node "/path/to/original-0.3.0/scripts/manage.mjs" uninstall all "/path/to/project" --workers
+```
+
+If removal fails, stop. Check the original files and options. If you already updated the checkout, recover the original revision in a separate folder. Do not delete conflicting files. Only after removal succeeds, run the new installer.
+
+```sh
+node "/path/to/new-0.3.1/scripts/manage.mjs" install all "/path/to/project" --workers
+```
+
+Check for the behavior guide in both Code and Debug under each installed skill folder. Start a fresh session and try a read-only investigation. To roll back, remove 0.3.1 with its own installer, then reinstall the original version.
+
 ## Update or remove
 
 For plugins, use the host's plugin manager. Disable or uninstall Noz there. Removing a marketplace may affect other plugins from that catalog.

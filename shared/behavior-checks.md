@@ -1,14 +1,13 @@
 # Verify the affected behavior
 
-Identify the entry points the change can affect. A form may submit through a button and a keyboard shortcut. An API may serve several clients. Select checks that match the project's contract. Use a disposable fixture and reset it between cases.
+Identify the entry points the change can affect. A form may submit through a button and a keyboard shortcut. An API may serve several clients. Select checks that match the project's contract. Use a disposable fixture. Reset it only between independent scenarios or entry points.
 
 For example, start with a saved name of North and an editable draft of South.
 
 | Path | What to verify |
 | --- | --- |
-| Save | Submit the draft through each affected entry point. Check the displayed result and read the stored value independently. |
-| Reopen | Reload or start a fresh session. Confirm that the saved value is South. |
-| Cancel | Discard the draft and reopen. The original name should still be North. |
+| Save and reopen | Save South. Without resetting the fixture or reseeding storage, open a fresh session against the same store. Confirm that it reads South. Check the stored value independently. |
+| Cancel | Start a separate case with North saved. Type South, cancel and reopen. Confirm the saved name is still North. |
 | Failure | Simulate a rejected write in a test. Check the error, draft recovery and stored value against the contract. |
 | Empty input | Check the specified empty state or validation message and whether a write should occur. |
 
