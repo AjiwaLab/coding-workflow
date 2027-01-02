@@ -9,7 +9,7 @@ node scripts/check-plugin.mjs
 node scripts/validate.mjs
 ```
 
-The first command checks manifest consistency, catalog entries, skill names and local references. To test an extracted plugin, append its folder path to the command. The second command installs into temporary projects. It checks the four targets, combined installation, optional worker files, refusal to overwrite existing directories and removal after local edits.
+The first command checks manifest consistency, catalog entries, skill names and local references. To test an extracted plugin, append its folder path to the command. The second command installs into temporary projects. It checks the four targets, combined installation, optional worker files, reuse of existing folders, file conflicts and removal after local edits.
 
 Neither command sends a task to an AI model. A passing check cannot establish the quality of a diagnosis or the behavior of an app after an update.
 

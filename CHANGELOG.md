@@ -1,5 +1,7 @@
 # 0.3.1
 
+The project installer now reuses skill directories left after uninstall. It preserves unrelated files and stops before writing if any destination file already exists.
+
 Code and Debug now check affected behavior. Debug keeps investigations read-only and requires evidence for fixes. Save and reopen form one test with no reset in between. Shared guidance covers assumptions, reference checks and optional project notes.
 
 For project installations, keep the original installer until removal succeeds. Follow the [upgrade guide](docs/installation.md#upgrade-from-030-to-031).

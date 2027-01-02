@@ -134,7 +134,9 @@ If removal fails, stop. Check the original files and options. If you already upd
 node "/path/to/new-0.3.1/scripts/manage.mjs" install all "/path/to/project" --workers
 ```
 
-Check for the behavior guide in both Code and Debug under each installed skill folder. Start a fresh session and try a read-only investigation. To roll back, remove 0.3.1 with its own installer, then reinstall the original version.
+Version 0.3.1 reuses empty skill folders and preserves unrelated files. If a destination file already exists, the installer reports its path and stops before writing any target. Back up that file and resolve the conflict before retrying.
+
+Check for the behavior guide in both Code and Debug under each installed skill folder. Start a fresh session and try a read-only investigation. To roll back, remove 0.3.1 with its own installer. Version 0.3.0 rejects existing skill folders, even empty ones. Move any remaining Noz skill folders to a safe backup location before reinstalling 0.3.0.
 
 ## Update or remove
 

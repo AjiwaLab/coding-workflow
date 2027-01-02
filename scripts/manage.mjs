@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
@@ -54,7 +54,6 @@ function collect(platform) {
     const name = 'noz-' + role
     const dest = join(skills, name)
     checkDir(dest)
-    if (action === 'install' && existsSync(dest)) throw Error('Already exists: ' + dest)
     include(join(root, 'skills', name), dest)
     for (const folder of ['shared', 'templates']) include(join(root, folder), join(dest, folder))
     for (const doc of ['LICENSE', 'ATTRIBUTION.md']) add(join(dest, doc), readFileSync(join(root, doc)))
@@ -77,8 +76,10 @@ for (const platform of targets) collect(platform)
 
 for (const [path, data] of files) {
   const stat = lstatSync(path, { throwIfNoEntry: false })
-  if (action === 'install' ? stat : !stat?.isFile() || !readFileSync(path).equals(data)) {
-    throw Error('Refusing to overwrite or remove a missing or changed file: ' + path)
+  if (action === 'install') {
+    if (stat) throw Error('Already exists: ' + path)
+  } else if (!stat?.isFile() || !readFileSync(path).equals(data)) {
+    throw Error('Refusing to remove a missing or changed file: ' + path)
   }
 }
 

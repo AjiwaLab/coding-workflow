@@ -18,7 +18,7 @@ No. The [attribution notes](../ATTRIBUTION.md) explain which workflows influence
 
 ### Can I use an existing repository?
 
-Yes. Review the destination folders first. The installer refuses conflicting Noz directories. Review any new project files before committing them.
+Yes. The installer reuses existing skill folders and refuses to overwrite destination files. Review any new project files before committing them.
 
 ### Can I customize or disable one skill?
 
