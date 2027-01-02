@@ -11,6 +11,8 @@ Read [engineering principles](../../shared/engineering-principles.md) and [secur
 
 2. Edit only authorized files. Use the [refactoring guide](references/refactoring.md) when moving behavior. Run the affected tests and inspect the diff.
 
-3. Return the [completion report](../../templates/completion-report.md) with changed behavior and check results. Stop before publishing or deploying unless authorized.
+3. Run the relevant [behavior checks](../../shared/behavior-checks.md) from each affected entry point. For saved data, verify the value after reopening.
+
+4. Return the [completion report](../../templates/completion-report.md) with changed behavior and check results. Stop before publishing or deploying unless authorized.
 
 For edits, apply [coding standards](../../shared/coding-standards.md), [tests](../../shared/testing.md) and [Git workflow](../../shared/git-workflow.md). Follow [verification](../../shared/verification.md) and [reporting](../../shared/reporting.md) before returning.

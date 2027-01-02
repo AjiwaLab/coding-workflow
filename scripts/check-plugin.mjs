@@ -37,6 +37,9 @@ assert.deepEqual(readdirSync(join(root, 'skills')).sort(), skills)
 for (const skill of skills) {
   const file = join('skills', skill, 'SKILL.md')
   const content = read(file).replaceAll('\r', '')
+  if (skill === 'noz-code' || skill === 'noz-debug') {
+    assert.ok(content.includes('](../../shared/behavior-checks.md)'), skill)
+  }
   assert.equal(content.split('\n')[1], 'name: ' + skill)
   assert.match(content, /^---\nname: [a-z-]+\ndescription: [^:\n]+\n---\n/)
   for (const [, link] of content.matchAll(/\]\(([^)]+)\)/g)) {

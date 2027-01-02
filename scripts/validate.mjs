@@ -37,6 +37,10 @@ try {
     for (const name of names) {
       const folder = join(skills, name)
       const skill = read(join(folder, 'SKILL.md')).replaceAll('\r', '')
+      if (name === 'noz-code' || name === 'noz-debug') {
+        assert.ok(skill.includes('](shared/behavior-checks.md)'), name)
+        assert.equal(read(join(folder, 'shared/behavior-checks.md')), read(join(root, 'shared/behavior-checks.md')))
+      }
       assert.ok(skill.startsWith('---\nname: ' + name + '\ndescription: '))
       assert.match(skill, /description: [^:\n]+\n---\n/)
       for (const [, path] of skill.matchAll(/\]\(([^)]+)\)/g)) {
@@ -65,6 +69,12 @@ try {
     writeFileSync(keep, 'keep')
     run(true, 'uninstall', target, project)
     assert.equal(read(keep), 'keep')
+    mkdirSync(join(skills, 'noz-debug'))
+    run(true, 'install', target, project)
+    assert.equal(read(keep), 'keep')
+    assert.ok(existsSync(join(skills, 'noz-debug', 'SKILL.md')))
+    run(true, 'uninstall', target, project)
+    assert.equal(read(keep), 'keep')
     console.log('PASS', target)
   }
   const args = ['all', tmp, '--workers']
@@ -86,6 +96,14 @@ try {
   run(false, 'install', ...args)
   assert.deepEqual(readdirSync(join(tmp, '.agents', 'skills')), [])
   run(true, 'uninstall', 'cursor', tmp)
+  const conflict = join(tmp, '.cursor', 'skills', 'noz-code', 'shared', 'behavior-checks.md')
+  mkdirSync(join(tmp, '.cursor', 'skills', 'noz-code', 'shared'), { recursive: true })
+  writeFileSync(conflict, 'personal guide')
+  run(false, 'install', ...args)
+  assert.equal(read(conflict), 'personal guide')
+  assert.deepEqual(readdirSync(join(tmp, '.agents', 'skills')), [])
+  assert.deepEqual(readdirSync(join(tmp, '.codex', 'agents')), [])
+  rmSync(conflict)
   run(true, 'install', 'all', tmp)
   for (const target of ['antigravity', 'claude', 'cursor']) run(true, 'uninstall', target, tmp)
   console.log('PASS all')

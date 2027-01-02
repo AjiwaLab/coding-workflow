@@ -5,6 +5,8 @@ description: Explain code, trace a data flow or review a design without making c
 
 # Noz Coding Agentic / ask
 
+When asked for a critique, explain the current behavior first. Connect each concern to a concrete consequence and cite its source. Answer simple questions directly.
+
 Read [engineering principles](../../shared/engineering-principles.md) and [security](../../shared/security.md) before acting. Follow the project's instructions and the user's scope.
 
 1. Read [codebase analysis](references/codebase-analysis.md). Trace the question from caller to implementation and observable result.

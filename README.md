@@ -2,7 +2,7 @@
 
 # Coding Workflow
 
-[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-545bcf)](CHANGELOG.md)
+[![Version 0.3.1](https://img.shields.io/badge/version-0.3.1-545bcf)](CHANGELOG.md)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-22688a)](LICENSE)
 
 Noz Coding Agentic, the plugin in this repository, gives your coding assistant five ways to work on a repository. Ask it to explain a code path, plan a change, investigate a failure, implement a patch, or coordinate a larger task. Each skill tells the assistant what evidence to collect and when to stop.
@@ -22,6 +22,8 @@ After [installation](docs/installation.md), open the project in your coding app.
 Compare the answer with the cited code. A check in the UI alone cannot establish what happens when two requests reach the server. If the answer leaves that question open, use `noz-debug` to investigate it before requesting a patch.
 
 ## Installation
+
+Already using 0.3.0? Follow the [upgrade guide](docs/installation.md#upgrade-from-030-to-031) before replacing your source folder.
 
 Choose one method per workspace. Installing both can create duplicate entries.
 
